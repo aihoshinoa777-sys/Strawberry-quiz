@@ -1,0 +1,243 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    background:
+        radial-gradient(circle at 10% 15%, #fff8f0 0 5%, transparent 6%),
+        radial-gradient(circle at 90% 85%, #ffe1e9 0 7%, transparent 8%),
+        linear-gradient(135deg, #ffdae5, #ffb6cb, #ffdce5);
+}
+
+/* STRAWBERRY CARD */
+.container {
+    position: relative;
+    overflow: hidden;
+
+    width: 90%;
+    max-width: 520px;
+    padding: 45px 35px;
+
+    background: #fffaf5;
+    border: 4px solid white;
+    border-radius: 30px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 35px rgba(194, 66, 100, 0.17);
+
+    animation: muncul 0.6s ease;
+}
+
+/* DECORATIONS */
+.container::before {
+    content: "🍓";
+    position: absolute;
+    top: 12px;
+    left: 18px;
+    font-size: 27px;
+}
+
+.container::after {
+    content: "♡";
+    position: absolute;
+    bottom: 8px;
+    right: 20px;
+    font-size: 35px;
+    color: #f28da9;
+}
+
+/* TITLES */
+h1 {
+    color: #d94f73;
+    font-size: 29px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #d94f73;
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: #89505d;
+    font-size: 19px;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+p {
+    color: #a77b7e;
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+/* NAME INPUT */
+input {
+    width: 100%;
+    padding: 14px 18px;
+    margin: 15px 0;
+
+    background: #fff1f3;
+    border: 2px solid #ffc3d0;
+    border-radius: 15px;
+
+    color: #a94c66;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #e96d8b;
+    box-shadow: 0 0 10px #ffd0da;
+}
+
+input::placeholder {
+    color: #d6a0aa;
+}
+
+/* MAIN BUTTON */
+button {
+    background: linear-gradient(135deg, #f58ba5, #df4f75);
+    color: white;
+
+    border: 2px solid #fff0f2;
+    padding: 13px 30px;
+    border-radius: 30px;
+
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+
+    margin-top: 15px;
+
+    box-shadow: 0 5px 14px rgba(217, 79, 115, 0.22);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #ed718f, #c93661);
+    box-shadow: 0 8px 18px rgba(217, 79, 115, 0.3);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+/* ANSWER OPTIONS */
+#answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.answer-btn {
+    width: 100%;
+    margin: 0;
+    padding: 14px 10px;
+
+    background: #fff0f2;
+    color: #a94c66;
+
+    border: 2px solid #ffd0d9;
+    border-radius: 16px;
+
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.answer-btn:hover:not(:disabled) {
+    background: #ffdce4;
+    border-color: #ef91a7;
+    color: #c13d64;
+}
+
+.answer-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+    transform: none;
+}
+
+/* FEEDBACK */
+#feedback {
+    color: #d94f73;
+    font-weight: 900;
+    margin-top: 20px;
+}
+
+/* SCORE */
+#score {
+    display: inline-block;
+
+    background: #ffe7eb;
+    color: #d94f73;
+
+    padding: 9px 20px;
+    border-radius: 20px;
+
+    font-weight: 900;
+}
+
+/* NEXT BUTTON */
+#nextButton {
+    background: linear-gradient(135deg, #f4a5b7, #e87996);
+}
+
+/* FINAL SCORE */
+#finalScore {
+    font-size: 48px;
+    color: #df4f75;
+    margin: 15px 0;
+}
+
+/* HIDDEN */
+.hidden {
+    display: none;
+}
+
+/* ANIMATION */
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .container {
+        padding: 40px 22px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    #answers {
+        grid-template-columns: 1fr;
+    }
+}

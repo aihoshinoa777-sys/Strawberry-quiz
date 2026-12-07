@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Quiz Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HALAMAN WELCOME -->
+    <div class="container" id="welcome">
+        <h1>WELCOME TO MY GAME</h1>
+        <p>Test your knowledge and have fun!</p>
+        <button onclick="showName()">START</button>
+    </div>
+
+    <!-- HALAMAN NAMA -->
+    <div class="container hidden" id="nameScreen">
+        <h1>HELLO, PLAYER!</h1>
+        <p>Masukkan nama kamu terlebih dahulu</p>
+        <input type="text" id="playerName" placeholder="Nama kamu...">
+        <button onclick="startGame()">NEXT</button>
+    </div>
+
+    <!-- HALAMAN KUIS -->
+    <div class="container hidden" id="quizScreen">
+        <h2>GENERAL KNOWLEDGE QUIZ</h2>
+        <p id="greeting"></p>
+        <p id="questionNumber"></p>
+        <h3 id="question"></h3>
+
+        <div id="answers"></div>
+
+        <p id="feedback"></p>
+        <p id="score">Skor: 0</p>
+
+        <button id="nextButton" class="hidden" onclick="nextQuestion()">
+            NEXT QUESTION
+        </button>
+    </div>
+
+    <!-- HALAMAN HASIL -->
+    <div class="container hidden" id="resultScreen">
+        <h1>QUIZ COMPLETED!</h1>
+        <h2 id="resultName"></h2>
+        <p>Skor akhir kamu:</p>
+        <h1 id="finalScore"></h1>
+        <button onclick="restartGame()">PLAY AGAIN</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
